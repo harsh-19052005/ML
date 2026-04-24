@@ -1,0 +1,245 @@
+1. Write a Python program using NumPy to create the following:
+
+import numpy as np
+arr1 = np.array([1, 2, 3, 4, 5])
+arr2 = np.array([[1, 2], [3, 4], [5, 6]])
+print("1D Array:", arr1)
+print("2D Array:\n", arr2)
+print("Add 10:", arr1 + 10)
+print("Multiply by 2:", arr1 * 2)
+print("Mean:", np.mean(arr1))
+print("Standard Deviation:", np.std(arr1))
+mat = np.array([[1], [2]])
+print("Matrix Multiplication:\n", np.dot(arr2, mat))
+
+2. Write a Python program using Pandas to create a DataFrame for the following
+student data:
+import pandas as pd
+df=pd.DataFrame({
+    'Roll':[1,2,3,4,5],
+    'Names':['Amit','Neha','Ravi','Sneha','Kiran',],
+    'Marks':[78,85,67,90,73]
+})
+print(df)
+print(df.head())
+print(df.describe())
+
+3. Write a Python program using Matplotlib to draw:
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [35, 40, 50, 60, 70]
+
+# Line Plot
+plt.plot(x, y, marker='o')
+plt.title("Hours Studied vs Marks")
+plt.xlabel("Hours Studied")
+plt.ylabel("Marks Obtained")
+plt.grid(True)
+plt.show()
+
+# Bar Chart
+plt.bar(x, y)
+plt.title("Hours Studied vs Marks")
+plt.xlabel("Hours Studied")
+plt.ylabel("Marks Obtained")
+plt.grid(True)
+plt.show()
+
+4. Write a Python program to implement Linear Regression using Scikit-Learn for the
+following dataset:
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Dataset
+X = np.array([1,2,3,4,5,6,7,8]).reshape(-1,1)
+y = np.array([35,40,50,55,60,65,70,80])
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Slope & Intercept
+print("Slope:", model.coef_[0])
+print("Intercept:", model.intercept_)
+
+# Prediction for 7.5 hours
+print("Predicted Marks:", model.predict([[7.5]])[0])
+
+# Plot
+plt.scatter(X, y)
+plt.plot(X, model.predict(X), color="red")
+plt.xlabel("Hours Studied")
+plt.ylabel("Marks Obtained")
+plt.title("Linear Regression")
+plt.grid(True)
+plt.show()
+
+5. Write a Python program to implement Logistic Regression using Scikit-Learn for
+the following dataset:
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+# Dataset
+X = np.array([1,2,3,4,5,6,2,3,4,6,7,8]).reshape(-1,1)
+y = np.array([0,0,0,0,1,1,0,0,1,1,1,1])
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Prediction for 5.5 hours
+print("Predicted Class:", model.predict([[5.5]])[0])
+
+# Accuracy
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+6. Write a Python program to implement Hebbian Learning for the AND gate using
+the following truth table:
+# Hebbian Learning for AND Gate
+
+x = [[0,0],[0,1],[1,0],[1,1]]
+t = [0,0,0,1]
+
+w1 = w2 = b = 0
+lr = 0.1
+
+# Training
+for epoch in range(5):
+    for i in range(len(x)):
+        w1 += lr * x[i][0] * t[i]
+        w2 += lr * x[i][1] * t[i]
+        b += lr * t[i]
+        print("w1 =", w1, "w2 =", w2, "b =", b)
+
+# Final values
+print("\nFinal Weights:", w1, w2)
+print("Final Bias:", b)
+
+# Output
+print("\nOutputs:")
+for i in x:
+    y = 1 if (i[0]*w1 + i[1]*w2 + b) > 0 else 0
+    print(i, "->", y)
+
+7. Write a Python program to implement the McCulloch–Pitts neural model for the
+following logic gates:
+# McCulloch-Pitts Model
+
+def step(net, th):
+    return 1 if net >= th else 0
+
+# AND Gate
+print("AND Gate")
+for x1, x2 in [(0,0),(0,1),(1,0),(1,1)]:
+    net = x1*1 + x2*1
+    print(x1, x2, "Net =", net, "Out =", step(net, 2))
+
+# OR Gate
+print("\nOR Gate")
+for x1, x2 in [(0,0),(0,1),(1,0),(1,1)]:
+    net = x1*1 + x2*1
+    print(x1, x2, "Net =", net, "Out =", step(net, 1))
+
+# NOT Gate
+print("\nNOT Gate")
+for x in [0,1]:
+    net = x*(-1)
+    print(x, "Net =", net, "Out =", step(net, 0))
+
+8. Write a Python program to implement the Single Layer Perceptron Learning Al- gorithm for the AND gate using the following truth table:
+# Single Layer Perceptron for AND Gate
+
+x = [[0,0],[0,1],[1,0],[1,1]]
+t = [0,0,0,1]
+
+w1 = w2 = b = 0
+lr = 0.1
+
+# Training
+for epoch in range(5):
+    for i in range(4):
+        net = x[i][0]*w1 + x[i][1]*w2 + b
+        y = 1 if net >= 0 else 0
+        e = t[i] - y
+
+        w1 += lr * e * x[i][0]
+        w2 += lr * e * x[i][1]
+        b += lr * e
+
+        print("Error =", e, "w1 =", w1, "w2 =", w2, "b =", b)
+
+# Final Output
+print("\nFinal Output:")
+for i in x:
+    net = i[0]*w1 + i[1]*w2 + b
+    y = 1 if net >= 0 else 0
+    print(i, "->", y)
+
+9. Write a Python program to implement Principal Component Analysis (PCA) on the Iris dataset using Scikit-Learn. Perform the following tasks:
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+# Load dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Standardize data
+X = StandardScaler().fit_transform(X)
+
+# PCA
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X)
+
+# Output
+print("Transformed Data:\n", X_pca)
+print("Explained Variance Ratio:", pca.explained_variance_ratio_)
+
+# Plot
+plt.scatter(X_pca[:,0], X_pca[:,1], c=y)
+plt.xlabel("PC1")
+plt.ylabel("PC2")
+plt.title("PCA on Iris Dataset")
+plt.grid(True)
+plt.show()
+
+10. Write a Python program to implement Support Vector Machine (SVM) using Scikit-
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# Data
+X = np.array([
+[35,30],[40,42],[45,40],[50,52],[55,58],[30,28],
+[60,60],[65,62],[70,65],[75,70],[80,75],[85,82]
+])
+y = np.array([0,0,0,1,1,0,1,1,1,1,1,1])
+
+# Split
+x_train,x_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+
+# Train
+model = SVC()
+model.fit(x_train,y_train)
+
+# Predict new student
+print("Predicted Class:", model.predict([[52,54]])[0])
+
+# Accuracy
+y_pred = model.predict(x_test)
+print("Accuracy:", accuracy_score(y_test,y_pred))
